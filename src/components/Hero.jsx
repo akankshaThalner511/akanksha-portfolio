@@ -33,7 +33,7 @@ function Hero() {
 
         <div className="heroActions">
           <a href="#projects">View Projects</a>
-          <a className="secondaryHeroButton" href="/Akanksha_Thalner_Resume.pdf" download>
+          <a className="secondaryHeroButton" href="/Akanksha_Thalner_Full_Stack_Developer_Resume.pdf" download>
             Download Resume
           </a>
         </div>

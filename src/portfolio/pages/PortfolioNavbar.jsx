@@ -85,7 +85,7 @@ function PortfolioNavbar() {
 
           <a
             className="portfolioNavResume"
-            href="/Akanksha_Thalner_Trainer.pdf"
+            href="/Akanksha_Thalner_Full_Stack_Developer_Resume.pdf"
             download
             onClick={closeMenu}
           >

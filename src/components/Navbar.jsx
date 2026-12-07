@@ -38,7 +38,7 @@ function Navbar() {
           </a>
         ))}
 
-        <a className="navResume" href="/Akanksha_Thalner_Resume.pdf" download>
+        <a className="navResume" href="/Akanksha_Thalner_Full_Stack_Developer_Resume.pdf" download>
           Resume
         </a>
       </nav>

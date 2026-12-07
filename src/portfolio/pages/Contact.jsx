@@ -131,7 +131,7 @@ function Contact() {
               <h4>Resume</h4>
               <p>Download my resume to review my complete professional profile.</p>
 
-              <a className="resumeButton" href="/Akanksha_Thalner_Trainer.pdf" download>
+              <a className="resumeButton" href="/Akanksha_Thalner_Full_Stack_Developer_Resume.pdf" download>
                 Download Resume
                 <span>↓</span>
               </a>

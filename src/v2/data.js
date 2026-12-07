@@ -8,7 +8,7 @@ export const profile = {
   location: "Hyderabad, India",
   tagline:
     "Building efficient, scalable and user-friendly applications with clean code and innovative solutions.",
-  resume: "/Akanksha_Thalner_Trainer.pdf",
+  resume: "/Akanksha_Thalner_Full_Stack_Developer_Resume.pdf",
   email: "akankshathalner@gmail.com",
   phone: "+91 9156070849",
   phoneHref: "tel:+919156070849",

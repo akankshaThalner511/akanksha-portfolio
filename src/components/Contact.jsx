@@ -51,7 +51,7 @@ function Contact() {
             </div>
             <div className="resumeBox">
               <p>Download resume and review complete professional profile.</p>
-              <a className="resumeButton" href="/Akanksha_Thalner_Resume.pdf" download>Download Resume <span>↓</span></a>
+              <a className="resumeButton" href="/Akanksha_Thalner_Full_Stack_Developer_Resume.pdf" download>Download Resume <span>↓</span></a>
             </div>
           </section>
 
