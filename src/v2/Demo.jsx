@@ -223,7 +223,7 @@ export default function Demo({ demo, title }) {
         <span className="demoUrl"><FiLock /> {demo.url}</span>
         <span className="demoLive"><span className="demoRec" />{demo.video ? "Screen recording" : "Auto demo"}</span>
       </div>
-      <div className="demoScreen">
+      <div className="demoScreen" style={demo.ratio ? { aspectRatio: demo.ratio } : undefined}>
         {demo.video ? (
           <video ref={videoRef} src={demo.video} poster={demo.poster} muted loop playsInline preload="none" />
         ) : (
@@ -236,7 +236,7 @@ export default function Demo({ demo, title }) {
           {paused ? <FiPlay /> : <FiPause />}
         </button>
         {demo.video ? (
-          <span className="demoCaption">Tour of the live website</span>
+          <span className="demoCaption">{demo.caption || "Tour of the live website"}</span>
         ) : (
           <>
             <span className="demoCaption" key={idx}>{scene?.caption}</span>

@@ -127,16 +127,10 @@ export const projects = [
     demo: {
       url: "campus-erp / dashboard",
       accent: "#a78bfa",
-      scenes: [
-        { kind: "dashboard", caption: "Admin dashboard · live campus stats", title: "Campus overview",
-          nav: ["Dashboard", "Students", "Faculty", "Attendance", "Fees", "Transport"],
-          stats: [["Students", "2,480"], ["Faculty", "146"], ["Attendance", "94%"], ["Fees collected", "₹1.2Cr"]],
-          bars: [62, 78, 54, 88, 70, 95, 81],
-          rows: [["BCA · 2nd year", "Attendance marked", "Done"], ["Admissions 2026", "142 new applications", "Review"], ["Route 7 · Bus", "On time · 18 students", "Live"]] },
-        { kind: "login", caption: "Role-based login · Admin / Faculty / Student", app: "Smart Campus", roles: ["Admin", "Faculty", "Student"], user: "admin@college.edu" },
-        { kind: "flow", caption: "Transport automation · route tracking", title: "Route 7 — Morning pickup",
-          nodes: ["Depot", "Stop A", "Stop B", "Stop C", "Campus"], badge: "Arrived · 08:52" },
-      ],
+      video: "/demos/smart-campus-demo.mp4",
+      poster: "/demos/smart-campus-poster.jpg",
+      ratio: "16 / 9",
+      caption: "34-sec product tour · sample data",
     },
   },
   {
