@@ -20,6 +20,7 @@ export const profile = {
   youtubeHandle: "@AkankshaThalner",
   maps: "https://www.google.com/maps/place/Hyderabad,+Telangana/",
   openTo: ["Java Developer", "Spring Boot Backend Developer", "Full Stack Developer", "Software Developer"],
+  availability: "Immediately available",
 };
 
 export const heroFocus = ["Java", "Spring Boot", "Microservices", "REST APIs", "MySQL", "React JS"];
@@ -40,20 +41,19 @@ export const about = {
 
 export const experiences = [
   {
-    type: "Current Position",
+    type: "Most Recent Role",
     role: "Software Engineer",
     company: "Verticross India Private Limited",
     location: "Hyderabad, India",
-    period: "Jan 2026 – Present",
-    current: true,
+    period: "Jan 2026 – Dec 2026",
     tag: "Live Enterprise Work",
     summary:
-      "Working on real-time College Management System and Transport Automation modules with backend-focused Java Spring Boot development.",
+      "Worked on real-time College Management System and Transport Automation modules with backend-focused Java Spring Boot development.",
     points: [
-      "Developing Spring Boot REST APIs, MySQL workflows, backend validation, and module-level business logic.",
-      "Contributing to authentication, role-based access, student, staff, and operational workflows.",
-      "Improving React-based UI pages, API integration flows, responsive layouts, and production-ready frontend behavior.",
-      "Working with Git, Maven, debugging, testing flows, and team collaboration in real-time development.",
+      "Developed Spring Boot REST APIs, MySQL workflows, backend validation, and module-level business logic.",
+      "Contributed to authentication, role-based access, student, staff, and operational workflows.",
+      "Improved React-based UI pages, API integration flows, responsive layouts, and production-ready frontend behavior.",
+      "Worked with Git, Maven, debugging, testing flows, and team collaboration in real-time development.",
     ],
     tech: ["Java", "Spring Boot", "Microservices", "REST APIs", "MySQL", "React JS", "Git", "Maven"],
   },
@@ -116,7 +116,7 @@ export const projects = [
     live: true,
     category: "Enterprise Automation",
     description:
-      "Working on a college management platform for students, faculty, admissions, attendance, fees and transport automation — with authentication, role-based access, and web + mobile app integration.",
+      "Worked on a college management platform for students, faculty, admissions, attendance, fees and transport automation — with authentication, role-based access, and web + mobile app integration.",
     stack: ["Java", "Spring Boot", "MySQL", "REST APIs", "React JS", "Flutter"],
     points: [
       "Student, faculty, admissions, and academic module workflows",

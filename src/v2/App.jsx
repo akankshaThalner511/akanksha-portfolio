@@ -185,9 +185,19 @@ function Hero() {
             <img src={heroPhoto} alt="Akanksha Thalner at her desk" width="1400" height="932" fetchpriority="high" />
           </div>
           <motion.div className="floatCard floatCardTop" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease, delay: 0.8 }}>
-            <span className="floatLabel">Currently</span>
-            <strong>{experiences[0].role}</strong>
-            <span>{experiences[0].company}</span>
+            {experiences[0].current ? (
+              <>
+                <span className="floatLabel">Currently</span>
+                <strong>{experiences[0].role}</strong>
+                <span>{experiences[0].company}</span>
+              </>
+            ) : (
+              <>
+                <span className="floatLabel">Current status</span>
+                <strong>{profile.availability}</strong>
+                <span>Previously at {experiences[0].company}</span>
+              </>
+            )}
           </motion.div>
         </motion.div>
       </div>
