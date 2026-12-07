@@ -236,7 +236,7 @@ export default function Demo({ demo, title }) {
           {paused ? <FiPlay /> : <FiPause />}
         </button>
         {demo.video ? (
-          <span className="demoCaption">Real screen recording of the live site</span>
+          <span className="demoCaption">Tour of the live website</span>
         ) : (
           <>
             <span className="demoCaption" key={idx}>{scene?.caption}</span>

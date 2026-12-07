@@ -4,7 +4,7 @@ export const profile = {
   name: "Akanksha Thalner",
   firstName: "Akanksha",
   lastName: "Thalner",
-  role: "Java Full-Stack Developer",
+  role: "Java Full Stack Developer",
   location: "Hyderabad, India",
   tagline:
     "Building efficient, scalable and user-friendly applications with clean code and innovative solutions.",
@@ -25,11 +25,10 @@ export const profile = {
 export const heroFocus = ["Java", "Spring Boot", "Microservices", "REST APIs", "MySQL", "React JS"];
 
 export const about = {
-  title: "Java Full Stack Developer focused on building scalable backend solutions.",
+  title: "Focused on building scalable backend solutions.",
   paragraphs: [
     "Hi, I am Akanksha Thalner, a passionate Java Full Stack Developer with strong interest in backend development, Spring Boot, REST APIs, Microservices, and database-driven applications.",
     "I enjoy solving real-world problems through clean code, structured architecture, and practical project experience. My focus is to build reliable, maintainable, and scalable applications that create real business value.",
-    "I am continuously learning new technologies, improving my problem-solving ability, and growing as a developer who can adapt, collaborate, and contribute effectively in professional teams.",
   ],
   highlights: [
     { icon: "code", title: "Backend Development", text: "Building secure, scalable APIs with Java, Spring Boot, REST architecture, and clean layered design." },
@@ -52,7 +51,7 @@ export const experiences = [
       "Working on real-time College Management System and Transport Automation modules with backend-focused Java Spring Boot development.",
     points: [
       "Developing Spring Boot REST APIs, MySQL workflows, backend validation, and module-level business logic.",
-      "Contributing to CMS and Transport Automation modules including authentication, role-based access, students, staff, and operational workflows.",
+      "Contributing to authentication, role-based access, student, staff, and operational workflows.",
       "Improving React-based UI pages, API integration flows, responsive layouts, and production-ready frontend behavior.",
       "Working with Git, Maven, debugging, testing flows, and team collaboration in real-time development.",
     ],
@@ -68,7 +67,6 @@ export const experiences = [
     summary:
       "Completed hands-on enterprise training while learning real project structure, code quality, debugging, and scalable development practices.",
     points: [
-      "Strengthened Core Java, Spring Boot, REST APIs, SQL, Git, Maven, and Agile development practices.",
       "Understood enterprise application structure, reusable components, backend flows, and deployment basics.",
       "Worked on practical scenarios involving frontend-backend integration and clean implementation patterns.",
     ],
@@ -316,9 +314,9 @@ export const youtube = {
 const icon = (path) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${path}`;
 export const skillGroups = [
   { title: "Languages", items: [["Java", icon("java/java-original.svg")], ["C", icon("c/c-original.svg")], ["HTML", icon("html5/html5-original.svg")], ["CSS", icon("css3/css3-original.svg")], ["JavaScript", icon("javascript/javascript-original.svg")]] },
-  { title: "Frameworks & Libraries", items: [["Spring Boot", icon("spring/spring-original.svg")], ["JPA / Hibernate", icon("hibernate/hibernate-original.svg")], ["Spring Security"], ["JUnit"], ["Mockito"]] },
-  { title: "Databases", items: [["MySQL", icon("mysql/mysql-original.svg")], ["Redis", icon("redis/redis-original.svg")], ["H2 Database"]] },
-  { title: "Tools & Platforms", items: [["Git", icon("git/git-original.svg")], ["GitHub", icon("github/github-original.svg")], ["Bitbucket", icon("bitbucket/bitbucket-original.svg")], ["Maven", icon("maven/maven-original.svg")], ["Jira", icon("jira/jira-original.svg")], ["Postman", icon("postman/postman-original.svg")], ["Swagger", icon("swagger/swagger-original.svg")], ["AWS Basic"], ["AEM"]] },
+  { title: "Frameworks & Libraries", items: [["Spring Boot", icon("spring/spring-original.svg")], ["React JS", icon("react/react-original.svg")], ["JPA / Hibernate", icon("hibernate/hibernate-original.svg")], ["Spring Security"], ["JUnit"], ["Mockito"]] },
+  { title: "Databases", items: [["MySQL", icon("mysql/mysql-original.svg")], ["PostgreSQL", icon("postgresql/postgresql-original.svg")], ["Redis", icon("redis/redis-original.svg")], ["H2 Database"]] },
+  { title: "Tools & Platforms", wide: true, items: [["Git", icon("git/git-original.svg")], ["GitHub", icon("github/github-original.svg")], ["Bitbucket", icon("bitbucket/bitbucket-original.svg")], ["Maven", icon("maven/maven-original.svg")], ["Docker", icon("docker/docker-original.svg")], ["Jira", icon("jira/jira-original.svg")], ["Postman", icon("postman/postman-original.svg")], ["Swagger", icon("swagger/swagger-original.svg")], ["AWS Basic"], ["AEM"]] },
   { title: "Soft Skills", items: [["Problem-Solving"], ["Team Collaboration"], ["Mentoring"], ["Time Management"]] },
 ];
 
@@ -334,6 +332,7 @@ export const education = {
 export const training = {
   title: "Java Full Stack Training Program",
   institute: "Naresh I Technologies",
+  period: "Jul 2023 – Aug 2024",
   location: "Ameerpet, Hyderabad, India",
   link: "https://nareshit.com/",
   details:

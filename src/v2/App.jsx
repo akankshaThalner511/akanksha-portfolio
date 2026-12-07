@@ -104,7 +104,8 @@ function Nav() {
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    NAV.forEach(([, id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    // The hero is observed too, so no menu item stays highlighted at the top of the page.
+    ["home", ...NAV.map(([, id]) => id)].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
     return () => { window.removeEventListener("scroll", onScroll); io.disconnect(); };
   }, []);
 
@@ -145,7 +146,8 @@ function Hero() {
       <div className="wrap heroGrid">
         <div className="heroCopy">
           <motion.p className="heroStatus" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
-            <span className="pulseDot" /> Open to new opportunities · {profile.location}
+            <span className="pulseDot" />
+            <span>Open to new opportunities<span className="heroStatusSep" aria-hidden="true"> · </span><span className="heroStatusLoc">{profile.location}</span></span>
           </motion.p>
 
           <h1 className="heroName">
@@ -187,18 +189,7 @@ function Hero() {
             <strong>{experiences[0].role}</strong>
             <span>{experiences[0].company}</span>
           </motion.div>
-          <motion.div className="floatCard floatCardBottom" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease, delay: 0.95 }}>
-            <span className="floatIcon">☕</span>
-            <span><strong>Java · Spring Boot</strong><span>Backend focused</span></span>
-          </motion.div>
         </motion.div>
-      </div>
-
-      <div className="wrap">
-        <motion.ul className="focusStrip" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.85 }}
-          aria-label="Core focus areas">
-          {["Java", "Spring Boot", "Microservices", "REST APIs", "MySQL · PostgreSQL", "Redis", "React JS", "Docker"].map((t) => <li key={t}>{t}</li>)}
-        </motion.ul>
       </div>
     </section>
   );
@@ -245,7 +236,7 @@ function ExperienceItem({ item, i }) {
         <div className="jobTop">
           <div>
             <h3>{item.role}</h3>
-            <p className="jobCompany">{item.company} <span>·</span> <FiMapPin /> {item.location}</p>
+            <p className="jobCompany">{item.company} <span className="jobLoc"><FiMapPin /> {item.location}</span></p>
           </div>
           <span className={`chip ${item.current ? "chipLive" : ""}`}>{item.current && <span className="pulseDot" />}{item.tag}</span>
         </div>
@@ -272,7 +263,7 @@ function Experience() {
     <section className="section sectionTint" id="experience">
       <div className="wrap">
         <SectionHead index="02" eyebrow="Experience & internship" title="Professional journey"
-          intro="Backend development work, real-time project involvement and continuous growth as a Java Full Stack Developer." />
+          intro="Backend development work, real-time project involvement and continuous growth." />
         <div className="timeline">
           {experiences.map((item, i) => <ExperienceItem key={item.role + item.period} item={item} i={i} />)}
         </div>
@@ -316,7 +307,7 @@ function ProjectShowcase({ p, i }) {
           <span className="projectLinks">
             {p.liveUrl && <a className="btn btnDark btnSm" href={p.liveUrl} target="_blank" rel="noreferrer">Visit live site <FiExternalLink /></a>}
             {p.link && <a className="linkArrow" href={p.link} target="_blank" rel="noreferrer"><FiGithub /> View code <FiArrowUpRight /></a>}
-            {!p.link && !p.liveUrl && <span className="muted small">Enterprise project · code private</span>}
+            {!p.link && !p.liveUrl && <span className="muted small">Code is private</span>}
           </span>
         </Reveal>
       </div>
@@ -389,11 +380,10 @@ function Skills() {
   return (
     <section className="section" id="skills">
       <div className="wrap">
-        <SectionHead index="05" eyebrow="Technical toolkit" title="Skills & tools"
-          intro="Focused on Java backend development, Spring Boot REST APIs, secure application design and database-driven systems." />
+        <SectionHead index="05" eyebrow="Technical toolkit" title="Skills & tools" />
         <div className="skillGrid">
           {skillGroups.map((g, i) => (
-            <Reveal key={g.title} i={i} className={`skillGroup card ${i === 3 ? "skillGroupWide" : ""}`}>
+            <Reveal key={g.title} i={i} className={`skillGroup card ${g.wide ? "skillGroupWide" : ""}`}>
               <h3>{g.title}</h3>
               <ul className="skillList">
                 {g.items.map(([name, src]) => (
@@ -432,7 +422,7 @@ function Education() {
             <p className="eduLabel">Training</p>
             <h3>{training.title}</h3>
             <a className="linkArrow" href={training.link} target="_blank" rel="noreferrer">{training.institute} <FiArrowUpRight /></a>
-            <div className="eduMeta"><span>{training.location}</span><span>Hands-on training</span></div>
+            <div className="eduMeta"><span>{training.period}</span><span>{training.location}</span></div>
             <p>{training.details}</p>
           </Reveal>
         </div>
@@ -487,7 +477,6 @@ function Contact() {
                 <FiArrowUpRight className="contactArrow" />
               </a>
             ))}
-            <a className="btn btnLight contactResume" href={profile.resume} download><FiDownload /> Download resume</a>
           </Reveal>
 
           <Reveal as="form" i={1} className="contactForm" onSubmit={submit}>
@@ -509,13 +498,7 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footerInner">
-        <span>© {new Date().getFullYear()} {profile.name}. Built with React & Vite.</span>
-        <div className="footerLinks">
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><FiLinkedin /></a>
-          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><FiGithub /></a>
-          <a href={profile.youtube} target="_blank" rel="noreferrer" aria-label="YouTube"><FiYoutube /></a>
-          <a href={`mailto:${profile.email}`} aria-label="Email"><FiMail /></a>
-        </div>
+        <span className="footerNote"><span>© {new Date().getFullYear()} {profile.name}.</span> <span>Built with React & Vite.</span></span>
       </div>
     </footer>
   );
