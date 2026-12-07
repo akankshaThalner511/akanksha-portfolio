@@ -130,7 +130,18 @@ export const projects = [
       video: "/demos/smart-campus-demo.mp4",
       poster: "/demos/smart-campus-poster.jpg",
       ratio: "16 / 9",
-      caption: "34-sec product tour · sample data",
+      badge: "Product tour",
+      duration: 34.1,
+      // Where each feature starts in the video (seconds)
+      chapters: [
+        { at: 0, name: "Dashboard", text: "the whole college at a glance", url: "campus-erp / dashboard" },
+        { at: 4.4, name: "Timetable", text: "drag-and-drop builder", url: "campus-erp / timetable" },
+        { at: 8.2, name: "Attendance", text: "6-digit code, checked by location", url: "campus-erp / attendance" },
+        { at: 14.4, name: "Condonation", text: "student → HOD → principal", url: "campus-erp / condonation" },
+        { at: 20.5, name: "Library", text: "books issued from app requests", url: "campus-erp / library" },
+        { at: 25.0, name: "Transport", text: "live bus tracking and boarding alerts", url: "campus-erp / transport" },
+        { at: 29.6, name: "Apps", text: "for students, teachers, parents and drivers", url: "campus-erp / apps" },
+      ],
     },
   },
   {

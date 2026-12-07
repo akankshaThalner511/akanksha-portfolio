@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { FiCheck, FiLock, FiPause, FiPlay, FiSmartphone } from "react-icons/fi";
+import { FiCheck, FiLock, FiMaximize2, FiPause, FiPlay, FiSmartphone } from "react-icons/fi";
 import "./demo.css";
 
 const SCENE_MS = 4800;
@@ -197,8 +197,11 @@ export default function Demo({ demo, title }) {
   const inView = useInView(ref);
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [time, setTime] = useState(0);
+  const [full, setFull] = useState(false);
   const scenes = demo.scenes || [];
-  const playing = inView && !paused && !prefersReduced();
+  const chapters = demo.chapters || [];
+  const playing = (inView || full) && !paused && !prefersReduced();
 
   useEffect(() => {
     if (demo.video || !playing || scenes.length < 2) return;
@@ -212,6 +215,47 @@ export default function Demo({ demo, title }) {
     if (playing) v.play().catch(() => {}); else v.pause();
   }, [playing]);
 
+  /* Video with chapters: native controls only in full screen, then back to autoplay. */
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v || !chapters.length) return;
+    const sync = () => {
+      const isFull = (document.fullscreenElement || document.webkitFullscreenElement) === v;
+      v.controls = isFull;
+      setFull(isFull);
+      if (!isFull && playing && v.paused) v.play().catch(() => {});
+    };
+    document.addEventListener("fullscreenchange", sync);
+    document.addEventListener("webkitfullscreenchange", sync);
+    v.addEventListener("webkitendfullscreen", sync);
+    return () => {
+      document.removeEventListener("fullscreenchange", sync);
+      document.removeEventListener("webkitfullscreenchange", sync);
+      v.removeEventListener("webkitendfullscreen", sync);
+    };
+  }, [playing, chapters.length]);
+
+  let chapter = -1;
+  chapters.forEach((c, i) => { if (time >= c.at) chapter = i; });
+  const ch = chapters[chapter];
+
+  const jump = (i) => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.currentTime = chapters[i].at + (i ? 0.3 : 0);
+    setTime(chapters[i].at);
+    setPaused(false);
+  };
+
+  const watchFull = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    setPaused(false);
+    const enter = v.requestFullscreen || v.webkitRequestFullscreen;
+    if (enter) Promise.resolve(enter.call(v)).catch(() => {});
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  };
+
   const scene = scenes[idx];
   const Scene = scene && SCENES[scene.kind];
 
@@ -220,23 +264,47 @@ export default function Demo({ demo, title }) {
       aria-label={`${title} — animated product demo`}>
       <div className="demoBar">
         <span className="demoDots"><i /><i /><i /></span>
-        <span className="demoUrl"><FiLock /> {demo.url}</span>
-        <span className="demoLive"><span className="demoRec" />{demo.video ? "Screen recording" : "Auto demo"}</span>
+        <span className="demoUrl"><FiLock /> {ch?.url || demo.url}</span>
+        <span className="demoLive"><span className="demoRec" />{demo.badge || (demo.video ? "Screen recording" : "Auto demo")}</span>
       </div>
       <div className="demoScreen" style={demo.ratio ? { aspectRatio: demo.ratio } : undefined}>
         {demo.video ? (
-          <video ref={videoRef} src={demo.video} poster={demo.poster} muted loop playsInline preload="none" />
+          <video ref={videoRef} src={demo.video} poster={demo.poster} muted loop playsInline preload="none"
+            onTimeUpdate={chapters.length ? (e) => setTime(e.currentTarget.currentTime) : undefined} />
         ) : (
           Scene && <div className="demoScene" key={idx}><Scene s={scene} /></div>
         )}
         {!demo.video && <span className="demoTag">Demo data</span>}
+        {chapters.length > 0 && (
+          <div className="demoChapters">
+            {chapters.map((c, i) => {
+              const end = chapters[i + 1]?.at ?? demo.duration;
+              const p = i < chapter ? 1 : i > chapter ? 0 : Math.min(1, (time - c.at) / (end - c.at));
+              return (
+                <button type="button" key={c.name} style={{ flexGrow: end - c.at }} onClick={() => jump(i)}
+                  title={c.name} aria-label={`Jump to ${c.name}`} aria-current={i === chapter ? "step" : undefined}>
+                  <span><i style={{ transform: `scaleX(${p})` }} /></span>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
       <figcaption className="demoFoot">
         <button type="button" className="demoPlay" onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play demo" : "Pause demo"}>
           {paused ? <FiPlay /> : <FiPause />}
         </button>
         {demo.video ? (
-          <span className="demoCaption">{demo.caption || "Tour of the live website"}</span>
+          ch ? (
+            <>
+              <span className="demoCaption demoCaptionWrap" key={chapter}><b>{ch.name}</b> · {ch.text}</span>
+              <button type="button" className="demoPlay" onClick={watchFull} aria-label="Watch full screen" title="Watch full screen">
+                <FiMaximize2 />
+              </button>
+            </>
+          ) : (
+            <span className="demoCaption">Tour of the live website</span>
+          )
         ) : (
           <>
             <span className="demoCaption" key={idx}>{scene?.caption}</span>

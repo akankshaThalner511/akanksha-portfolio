@@ -32,6 +32,16 @@
 .demoTrack button.now span::after{content:"";position:absolute;inset:0;background:var(--acc);transform-origin:left;animation:fillSeg linear both;animation-duration:inherit}
 .isPaused .demoTrack button.now span::after{animation-play-state:paused}
 @keyframes fillSeg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* chapter bar + full screen, only for videos that have chapters */
+.demoChapters{position:absolute;left:0;right:0;bottom:0;display:flex;gap:3px;z-index:2}
+.demoChapters button{flex:1 1 0;min-width:0;padding:12px 0 0;border:0;background:none;cursor:pointer;display:flex;align-items:flex-end}
+.demoChapters span{flex:1;height:3px;background:#ffffff38;overflow:hidden;transition:height .2s}
+.demoChapters i{display:block;height:100%;background:var(--acc);transform-origin:left;transition:transform .3s linear}
+.demoChapters button:hover span,.demoChapters button:focus-visible span{height:6px}
+.demoCaption b{color:#fff;font-weight:600}
+.demoCaptionWrap{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35}
+.demoScreen video:fullscreen{object-fit:contain}
+.demoScreen video:-webkit-full-screen{object-fit:contain}
 
 /* shared bits */
 .dHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:2cqw}
@@ -203,3 +213,4 @@
 }
 
 @media (pointer:coarse){.demoPlay{width:44px;height:44px}.demoTrack button{height:44px;padding:20px 0}}
+@media (pointer:coarse){.demoChapters button{padding-top:20px}}
