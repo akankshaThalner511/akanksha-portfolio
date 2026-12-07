@@ -145,11 +145,6 @@ function Hero() {
     <section className="hero" id="home">
       <div className="wrap heroGrid">
         <div className="heroCopy">
-          <motion.p className="heroStatus" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
-            <span className="pulseDot" />
-            <span>Open to new opportunities<span className="heroStatusSep" aria-hidden="true"> · </span><span className="heroStatusLoc">{profile.location}</span></span>
-          </motion.p>
-
           <h1 className="heroName">
             <motion.span initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.1 }}>
               {profile.firstName}

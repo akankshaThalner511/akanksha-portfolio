@@ -123,8 +123,7 @@ button{font:inherit;cursor:pointer}
 .hero::after{content:"";position:absolute;width:520px;aspect-ratio:1;left:-200px;bottom:-200px;border-radius:50%;background:radial-gradient(circle,#0ea5e933,transparent 62%);pointer-events:none;animation:drift 22s ease-in-out infinite reverse;filter:blur(10px)}
 @keyframes drift{50%{translate:40px 30px;scale:1.12}}
 .heroGrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center}
-.heroStatus{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;line-height:1.45;color:var(--live);background:#22c55e14;padding:7px 14px 7px 12px;border-radius:14px;border:1px solid #22c55e40}
-.heroName{font-family:var(--display);font-weight:700;font-size:clamp(54px,8.2vw,116px);line-height:.95;letter-spacing:-.055em;margin:22px 0 22px}
+.heroName{font-family:var(--display);font-weight:700;font-size:clamp(54px,8.2vw,116px);line-height:.95;letter-spacing:-.055em;margin:0 0 22px}
 .heroName>span{display:block}
 .heroName em{font-style:normal;background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 8s ease-in-out infinite;padding-right:.04em}
 @keyframes gradMove{50%{background-position:100% 0}}
@@ -338,9 +337,7 @@ button{font:inherit;cursor:pointer}
   :root{--gutter:18px}
   .navInner{height:64px}
   .brandName{font-size:15px}
-  .heroStatusSep{display:none}
-  .heroStatusLoc{display:block}
-  .heroName{font-size:clamp(46px,14.5vw,62px);margin:14px 0 18px}
+  .heroName{font-size:clamp(46px,14.5vw,62px);margin:0 0 18px}
   .heroCtas .btn{flex:1 1 100%}
   .heroFrame{aspect-ratio:4/3.3;border-radius:150px 150px 22px 22px}
   .heroFrame img{border-radius:148px 148px 20px 20px}
